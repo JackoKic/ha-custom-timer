@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nowy minutnik",
+        "description": "Wybierz encję, którą minutnik przełączy po zakończeniu odliczania.",
+        "data": {
+          "name": "Nazwa minutnika",
+          "target_entity": "Encja do przełączenia",
+          "action": "Akcja na końcu"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje minutnika",
+        "data": {
+          "target_entity": "Encja do przełączenia"
+        }
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "turn_on": "Włącz",
+        "turn_off": "Wyłącz",
+        "toggle": "Przełącz"
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "hours": {
+        "name": "Godziny"
+      },
+      "minutes": {
+        "name": "Minuty"
+      },
+      "seconds": {
+        "name": "Sekundy"
+      }
+    },
+    "select": {
+      "action": {
+        "name": "Akcja",
+        "state": {
+          "turn_on": "Włącz",
+          "turn_off": "Wyłącz",
+          "toggle": "Przełącz"
+        }
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Start"
+      },
+      "cancel": {
+        "name": "Anuluj"
+      }
+    },
+    "sensor": {
+      "state": {
+        "name": "Stan",
+        "state": {
+          "idle": "Bezczynny",
+          "running": "Odlicza"
+        }
+      },
+      "end": {
+        "name": "Koniec odliczania"
+      }
+    }
+  }
+}

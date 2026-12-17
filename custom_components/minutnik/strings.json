@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New timer",
+        "description": "Pick the entity this timer switches when it ends.",
+        "data": {
+          "name": "Timer name",
+          "target_entity": "Entity to switch",
+          "action": "Action at the end"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Timer options",
+        "data": {
+          "target_entity": "Entity to switch"
+        }
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "turn_on": "Turn on",
+        "turn_off": "Turn off",
+        "toggle": "Toggle"
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "hours": {
+        "name": "Hours"
+      },
+      "minutes": {
+        "name": "Minutes"
+      },
+      "seconds": {
+        "name": "Seconds"
+      }
+    },
+    "select": {
+      "action": {
+        "name": "Action",
+        "state": {
+          "turn_on": "Turn on",
+          "turn_off": "Turn off",
+          "toggle": "Toggle"
+        }
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Start"
+      },
+      "cancel": {
+        "name": "Cancel"
+      }
+    },
+    "sensor": {
+      "state": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "running": "Counting down"
+        }
+      },
+      "end": {
+        "name": "Ends at"
+      }
+    }
+  }
+}
