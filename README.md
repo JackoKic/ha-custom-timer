@@ -28,6 +28,10 @@ Start bez wybranej encji docelowej zwraca błąd.
   akcja wykona się zaraz po starcie.
 - Start przy czasie 0 zwraca błąd. Ponowny Start przy działającym minutniku zaczyna odliczanie od nowa.
 
+## Karta na dashboard
+
+Gotowa karta (licznik, pola czasu, wybór akcji i encji, Start/Anuluj): [JackoKic/ha-custom-timer-ui](https://github.com/JackoKic/ha-custom-timer-ui).
+
 ## Instalacja
 
 HACS → ⋮ → *Custom repositories* → `https://github.com/JackoKic/ha-custom-timer` (Integration) → zainstaluj → **pełny restart HA**,
