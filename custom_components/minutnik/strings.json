@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "New timer",
-        "description": "Give the timer a name. Time, action and target entity are set afterwards on the timer's entities.",
+        "description": "Just type a name for the timer, e.g. \"Garage heater\". This is not the entity picker: you choose the entity to switch, the time and the action after adding, on the timer's entities (e.g. \"Target entity\").",
         "data": {
-          "name": "Timer name"
+          "name": "Timer name (anything you like)"
         }
       }
     }

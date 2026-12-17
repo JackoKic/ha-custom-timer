@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "Nowy minutnik",
-        "description": "Nadaj minutnikowi nazwę. Czas, akcję i encję do przełączenia ustawisz potem w encjach minutnika.",
+        "description": "Wpisz tutaj tylko nazwę minutnika, np. „Grzałka w garażu”. To nie jest wybór encji. Encję do przełączenia, czas i akcję ustawisz po dodaniu, w encjach minutnika (m.in. „Encja docelowa”).",
         "data": {
-          "name": "Nazwa minutnika"
+          "name": "Nazwa minutnika (dowolna)"
         }
       }
     }
