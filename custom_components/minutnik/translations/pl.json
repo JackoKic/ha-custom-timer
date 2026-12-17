@@ -3,31 +3,10 @@
     "step": {
       "user": {
         "title": "Nowy minutnik",
-        "description": "Wybierz encję, którą minutnik przełączy po zakończeniu odliczania.",
+        "description": "Nadaj minutnikowi nazwę. Czas, akcję i encję do przełączenia ustawisz potem w encjach minutnika.",
         "data": {
-          "name": "Nazwa minutnika",
-          "target_entity": "Encja do przełączenia",
-          "action": "Akcja na końcu"
+          "name": "Nazwa minutnika"
         }
-      }
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "Opcje minutnika",
-        "data": {
-          "target_entity": "Encja do przełączenia"
-        }
-      }
-    }
-  },
-  "selector": {
-    "action": {
-      "options": {
-        "turn_on": "Włącz",
-        "turn_off": "Wyłącz",
-        "toggle": "Przełącz"
       }
     }
   },
@@ -51,6 +30,9 @@
           "turn_off": "Wyłącz",
           "toggle": "Przełącz"
         }
+      },
+      "target": {
+        "name": "Encja docelowa"
       }
     },
     "button": {

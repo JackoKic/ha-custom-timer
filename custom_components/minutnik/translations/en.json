@@ -3,31 +3,10 @@
     "step": {
       "user": {
         "title": "New timer",
-        "description": "Pick the entity this timer switches when it ends.",
+        "description": "Give the timer a name. Time, action and target entity are set afterwards on the timer's entities.",
         "data": {
-          "name": "Timer name",
-          "target_entity": "Entity to switch",
-          "action": "Action at the end"
+          "name": "Timer name"
         }
-      }
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "Timer options",
-        "data": {
-          "target_entity": "Entity to switch"
-        }
-      }
-    }
-  },
-  "selector": {
-    "action": {
-      "options": {
-        "turn_on": "Turn on",
-        "turn_off": "Turn off",
-        "toggle": "Toggle"
       }
     }
   },
@@ -51,6 +30,9 @@
           "turn_off": "Turn off",
           "toggle": "Toggle"
         }
+      },
+      "target": {
+        "name": "Target entity"
       }
     },
     "button": {

@@ -10,18 +10,19 @@ Konfiguracja w GUI, każdy minutnik to osobny wpis i osobne urządzenie.
 
 ## Jak działa
 
-Po dodaniu integracji (*Ustawienia → Urządzenia i usługi → Dodaj integrację → Minutnik*) wybierasz
-nazwę, encję do przełączenia i domyślną akcję. Dostajesz encje:
+Po dodaniu integracji (*Ustawienia → Urządzenia i usługi → Dodaj integrację → Minutnik*) podajesz tylko
+nazwę. Resztę (czas, akcję i encję do przełączenia) ustawiasz w encjach minutnika, także z dashboardu. Dostajesz:
 
 | Encja | Do czego |
 |---|---|
 | **Godziny / Minuty / Sekundy** (`number`) | czas odliczania, można zmieniać z dashboardu i automatyzacji |
 | **Akcja** (`select`) | Włącz / Wyłącz / Przełącz |
+| **Encja docelowa** (`select`) | encja do przełączenia: lista światła, przełączniki, wentylatory, `input_boolean`, rolety, zamki, klimatyzacja, odtwarzacze, skrypty, automatyzacje i inne |
 | **Start**, **Anuluj** (`button`) | uruchamia i przerywa odliczanie |
 | **Stan** (`sensor`) | Bezczynny / Odlicza (atrybuty: encja docelowa, akcja) |
 | **Koniec odliczania** (`sensor`, timestamp) | moment zakończenia; dashboard pokazuje licznik wstecz |
 
-Encję docelową zmienisz później w *Konfiguruj* przy wpisie integracji.
+Start bez wybranej encji docelowej zwraca błąd.
 
 - Odliczanie **przetrwa restart HA**. Jeśli minutnik zdążył wygasnąć, gdy HA był wyłączony,
   akcja wykona się zaraz po starcie.
@@ -52,8 +53,8 @@ actions:
 A timer that **turns on, turns off or toggles an entity** when it finishes (anything that supports
 `homeassistant.turn_on/turn_off/toggle`). UI setup; each timer is its own config entry and device.
 
-Entities per timer: Hours/Minutes/Seconds (`number`), Action (`select`: turn on/off/toggle),
-Start and Cancel (`button`), Status and Ends-at (`sensor`). The target entity can be changed later in the entry's options.
+Entities per timer: Hours/Minutes/Seconds (`number`), Action (`select`: turn on/off/toggle), Target entity (`select`),
+Start and Cancel (`button`), Status and Ends-at (`sensor`). Setup only asks for a name; everything else is set on the entities.
 A running timer survives Home Assistant restarts; if it expired while HA was down, the action runs right after startup.
 
 Install via HACS custom repository (`https://github.com/JackoKic/ha-custom-timer`) or copy `custom_components/minutnik`; restart HA.

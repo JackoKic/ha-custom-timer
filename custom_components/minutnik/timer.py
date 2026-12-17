@@ -12,7 +12,7 @@ from homeassistant.helpers.event import async_track_point_in_utc_time
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import CONF_ACTION, CONF_TARGET, DOMAIN
+from .const import CONF_ACTION, CONF_TARGET, DEFAULT_ACTION, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -26,17 +26,15 @@ class TimerManager:
         self.hours = 0
         self.minutes = 5
         self.seconds = 0
-        self.action: str = entry.data[CONF_ACTION]
+        self.action: str = entry.data.get(CONF_ACTION, DEFAULT_ACTION)
+        # chosen at runtime from the "Target entity" select (entries made by 0.1.x have it in data/options)
+        self.target: str | None = entry.options.get(CONF_TARGET) or entry.data.get(CONF_TARGET)
         self.end: datetime | None = None
         self._unsub: CALLBACK_TYPE | None = None
         self._listeners: set[Callable[[], None]] = set()
         self._store: Store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
 
     # -- properties ------------------------------------------------------
-    @property
-    def target(self) -> str:
-        return self.entry.options.get(CONF_TARGET, self.entry.data[CONF_TARGET])
-
     @property
     def running(self) -> bool:
         return self.end is not None
@@ -93,6 +91,8 @@ class TimerManager:
 
     # -- actions ---------------------------------------------------------
     async def async_start(self) -> None:
+        if not self.target:
+            raise HomeAssistantError("Wybierz encję docelową / Select a target entity")
         if self.duration.total_seconds() <= 0:
             raise HomeAssistantError("Ustaw czas dłuższy niż 0 / Set a duration above 0")
         self.end = dt_util.utcnow() + self.duration
@@ -114,6 +114,9 @@ class TimerManager:
         self.end = None
         await self._save()
         self.notify()
+        if not self.target:
+            _LOGGER.warning("Timer %s finished but no target entity is selected", self.entry.title)
+            return
         try:
             await self.hass.services.async_call(
                 "homeassistant",
